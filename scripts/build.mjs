@@ -46,6 +46,10 @@ if (av && !/^(https?:|data:)/.test(av)) {
   else warn.push(`Avatar "${av}" was not found in the repo. Upload it or use an image URL.`);
 }
 
+// Extra standalone pages (for example app privacy policies) in pages/
+const pagesDir = path.join(root, 'pages');
+if (fs.existsSync(pagesDir)) for (const f of fs.readdirSync(pagesDir)) if (f.endsWith('.html')) fs.copyFileSync(path.join(pagesDir, f), path.join(out, f));
+
 // Editor
 fs.mkdirSync(path.join(out, 'editor'), { recursive: true });
 fs.copyFileSync(path.join(root, 'editor/index.html'), path.join(out, 'editor/index.html'));
